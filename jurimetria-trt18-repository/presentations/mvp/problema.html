@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+      
+      body {
+        font-family: 'Roboto', sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f5f5f5;
+      }
+      
+      .slide-container {
+        width: 1280px;
+        min-height: 720px;
+        background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+        color: white;
+        position: relative;
+      }
+      
+      .content {
+        padding: 60px;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+      }
+      
+      .title {
+        font-size: 36px;
+        font-weight: 700;
+        margin-bottom: 30px;
+      }
+      
+      .problem-container {
+        display: flex;
+        justify-content: space-between;
+      }
+      
+      .problem-text {
+        width: 55%;
+      }
+      
+      .problem-point {
+        font-size: 20px;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: flex-start;
+      }
+      
+      .problem-point i {
+        margin-right: 15px;
+        margin-top: 5px;
+        color: #F57C00;
+      }
+      
+      .problem-stats {
+        margin-top: 40px;
+        padding: 20px;
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+      }
+      
+      .stat-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+      }
+      
+      .stat-number {
+        font-size: 24px;
+        font-weight: 700;
+        color: #F57C00;
+        margin-right: 15px;
+      }
+      
+      .image-container {
+        width: 40%;
+        height: 350px;
+        overflow: hidden;
+        border-radius: 8px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      }
+      
+      .logo {
+        position: absolute;
+        bottom: 20px;
+        right: 20px;
+        font-size: 24px;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.8);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <div class="content">
+        <div class="title">O Problema</div>
+        
+        <div class="problem-container">
+          <div class="problem-text">
+            <div class="problem-point">
+              <i class="fas fa-exclamation-triangle fa-lg"></i>
+              <div>
+                <strong>Incerteza jurídica:</strong> Dificuldade em prever resultados de processos trabalhistas, gerando insegurança na tomada de decisões estratégicas.
+              </div>
+            </div>
+            
+            <div class="problem-point">
+              <i class="fas fa-money-bill-wave fa-lg"></i>
+              <div>
+                <strong>Provisionamento inadequado:</strong> Empresas frequentemente provisionam valores excessivos ou insuficientes para ações trabalhistas.
+              </div>
+            </div>
+            
+            <div class="problem-point">
+              <i class="fas fa-chart-line fa-lg"></i>
+              <div>
+                <strong>Falta de dados estruturados:</strong> Ausência de análises estatísticas confiáveis sobre tendências de decisões no TRT 18.
+              </div>
+            </div>
+            
+            <div class="problem-point">
+              <i class="fas fa-clock fa-lg"></i>
+              <div>
+                <strong>Tempo e recursos:</strong> Análise manual de processos similares consome tempo excessivo e recursos jurídicos valiosos.
+              </div>
+            </div>
+            
+            <div class="problem-stats">
+              <div class="stat-item">
+                <div class="stat-number">77,7%</div>
+                <div>das ações trabalhistas têm algum grau de procedência no TRT 18</div>
+              </div>
+              
+              <div class="stat-item">
+                <div class="stat-number">R$ 28.662</div>
+                <div>é o valor médio concedido em processos trabalhistas</div>
+              </div>
+              
+              <div class="stat-item">
+                <div class="stat-number">51,7%</div>
+                <div>dos valores provisionados poderiam ser liberados com análise preditiva</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="image-container">
+            <img src="/home/ubuntu/jurimetria_apresentacao/images/problema.jpg" alt="Incerteza Jurídica" style="width: 100%; height: 100%; object-fit: cover;">
+          </div>
+        </div>
+      </div>
+      
+      <div class="logo">
+        JURIMETRIA TRT 18
+      </div>
+    </div>
+  </body>
+</html>
+

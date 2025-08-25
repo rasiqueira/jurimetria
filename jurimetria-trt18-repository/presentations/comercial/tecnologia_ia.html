@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+      
+      body {
+        font-family: 'Inter', sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f8fafc;
+      }
+      
+      .slide-container {
+        width: 1280px;
+        min-height: 720px;
+        background: linear-gradient(135deg, #1976D2 0%, #42A5F5 100%);
+        color: white;
+        position: relative;
+      }
+      
+      .content {
+        padding: 40px 60px;
+        display: flex;
+        flex-direction: column;
+      }
+      
+      .title {
+        font-size: 42px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        color: white;
+      }
+      
+      .subtitle {
+        font-size: 22px;
+        font-weight: 400;
+        margin-bottom: 30px;
+        opacity: 0.9;
+        max-width: 800px;
+      }
+      
+      .tech-container {
+        display: flex;
+        justify-content: space-between;
+        gap: 30px;
+      }
+      
+      .tech-details {
+        width: 55%;
+      }
+      
+      .tech-section {
+        margin-bottom: 20px;
+      }
+      
+      .tech-section-title {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 12px;
+        color: #FF6F00;
+        display: flex;
+        align-items: center;
+      }
+      
+      .tech-section-title i {
+        margin-right: 10px;
+      }
+      
+      .tech-list {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 15px 20px;
+        margin-bottom: 20px;
+      }
+      
+      .tech-item {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 12px;
+      }
+      
+      .tech-item:last-child {
+        margin-bottom: 0;
+      }
+      
+      .tech-icon {
+        background-color: rgba(76, 175, 80, 0.2);
+        color: #4CAF50;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 12px;
+        flex-shrink: 0;
+      }
+      
+      .tech-text {
+        font-size: 15px;
+        line-height: 1.4;
+      }
+      
+      .tech-text strong {
+        color: #FFFFFF;
+        font-weight: 600;
+      }
+      
+      .metrics-row {
+        display: flex;
+        gap: 15px;
+        margin-top: 15px;
+      }
+      
+      .metric-box {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        padding: 12px;
+        flex: 1;
+        text-align: center;
+      }
+      
+      .metric-value {
+        font-size: 24px;
+        font-weight: 700;
+        color: #4CAF50;
+      }
+      
+      .metric-label {
+        font-size: 13px;
+        opacity: 0.9;
+        margin-top: 5px;
+      }
+      
+      .visual-section {
+        width: 40%;
+      }
+      
+      .process-diagram {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 12px;
+        padding: 20px;
+        height: 350px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+      
+      .diagram-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #263238;
+        margin-bottom: 15px;
+        text-align: center;
+      }
+      
+      .logo {
+        position: absolute;
+        bottom: 20px;
+        right: 30px;
+        font-size: 24px;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.8);
+        display: flex;
+        align-items: center;
+      }
+      
+      .logo i {
+        margin-right: 8px;
+        color: #FF6F00;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <div class="content">
+        <div class="title">Tecnologia de Ponta</div>
+        <div class="subtitle">Nossa solução combina algoritmos avançados de IA e processamento de linguagem natural para análise preditiva de alta precisão</div>
+        
+        <div class="tech-container">
+          <div class="tech-details">
+            <div class="tech-section">
+              <div class="tech-section-title">
+                <i class="fas fa-brain"></i>
+                Algoritmos de Machine Learning
+              </div>
+              <div class="tech-list">
+                <div class="tech-item">
+                  <div class="tech-icon">
+                    <i class="fas fa-check"></i>
+                  </div>
+                  <div class="tech-text">
+                    <strong>Random Forest Otimizado</strong> - Algoritmo principal com 85,3% de precisão, especializado em classificação de resultados judiciais
+                  </div>
+                </div>
+                <div class="tech-item">
+                  <div class="tech-icon">
+                    <i class="fas fa-check"></i>
+                  </div>
+                  <div class="tech-text">
+                    <strong>XGBoost</strong> - Algoritmo complementar para estimativa de valores monetários com erro médio de apenas 12,4%
+                  </div>
+                </div>
+                <div class="tech-item">
+                  <div class="tech-icon">
+                    <i class="fas fa-check"></i>
+                  </div>
+                  <div class="tech-text">
+                    <strong>Redes Neurais</strong> - Utilizadas para análise de padrões complexos em textos jurídicos e identificação de tendências decisórias
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="tech-section">
+              <div class="tech-section-title">
+                <i class="fas fa-file-alt"></i>
+                Processamento de Linguagem Natural
+              </div>
+              <div class="tech-list">
+                <div class="tech-item">
+                  <div class="tech-icon">
+                    <i class="fas fa-check"></i>
+                  </div>
+                  <div class="tech-text">
+                    <strong>Análise Semântica</strong> - Extração de informações relevantes de petições e decisões judiciais
+                  </div>
+                </div>
+                <div class="tech-item">
+                  <div class="tech-icon">
+                    <i class="fas fa-check"></i>
+                  </div>
+                  <div class="tech-text">
+                    <strong>Vetorização de Texto</strong> - Transformação de documentos jurídicos em representações numéricas para análise algorítmica
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="metrics-row">
+              <div class="metric-box">
+                <div class="metric-value">85,3%</div>
+                <div class="metric-label">Precisão Geral</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-value">15</div>
+                <div class="metric-label">Features Preditivas</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-value">5.000</div>
+                <div class="metric-label">Processos Analisados</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-value">12,4%</div>
+                <div class="metric-label">Erro Médio (Valores)</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="visual-section">
+            <div class="process-diagram">
+              <div class="diagram-title">Fluxo de Processamento e Predição</div>
+              <div style="height: 290px;">
+                <canvas id="processChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="logo">
+        <i class="fas fa-balance-scale"></i>
+        JURIMETRIA TRT 18
+      </div>
+    </div>
+    
+    <script>
+      // Dados para o diagrama de fluxo de processamento
+      const ctx = document.getElementById('processChart').getContext('2d');
+      
+      // Criar um gráfico personalizado que simula um diagrama de fluxo
+      const processChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Coleta de Dados', 'Pré-processamento', 'Engenharia de Features', 'Treinamento', 'Validação', 'Predição'],
+          datasets: [{
+            label: 'Fluxo de Processamento',
+            data: [100, 85, 70, 55, 40, 25],
+            backgroundColor: [
+              'rgba(25, 118, 210, 0.7)',
+              'rgba(76, 175, 80, 0.7)',
+              'rgba(255, 111, 0, 0.7)',
+              'rgba(156, 39, 176, 0.7)',
+              'rgba(0, 150, 136, 0.7)',
+              'rgba(33, 150, 243, 0.7)'
+            ],
+            borderColor: [
+              '#1976D2',
+              '#4CAF50',
+              '#FF6F00',
+              '#9C27B0',
+              '#009688',
+              '#2196F3'
+            ],
+            borderWidth: 2,
+            borderRadius: 8,
+            borderSkipped: false,
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: {
+            padding: {
+              right: 25
+            }
+          },
+          plugins: {
+            legend: {
+              display: false
+            },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  const labels = [
+                    'Extração de dados do TRT 18 e estruturação',
+                    'Limpeza e normalização dos dados',
+                    'Criação de variáveis preditivas relevantes',
+                    'Treinamento dos modelos de machine learning',
+                    'Validação cruzada e ajuste de hiperparâmetros',
+                    'Geração de previsões e recomendações'
+                  ];
+                  return labels[context.dataIndex];
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              display: false,
+              grid: {
+                display: false
+              }
+            },
+            y: {
+              ticks: {
+                color: '#263238',
+                font: {
+                  size: 12,
+                  weight: '500'
+                }
+              },
+              grid: {
+                display: false
+              }
+            }
+          }
+        }
+      });
+      
+      // Adicionar setas conectando as etapas
+      Chart.register({
+        id: 'flowArrows',
+        afterDraw: function(chart) {
+          const ctx = chart.ctx;
+          const yAxis = chart.scales.y;
+          const xAxis = chart.scales.x;
+          const dataset = chart.data.datasets[0];
+          
+          ctx.save();
+          ctx.strokeStyle = '#263238';
+          ctx.lineWidth = 2;
+          
+          for (let i = 0; i < dataset.data.length - 1; i++) {
+            const y1 = yAxis.getPixelForValue(i);
+            const y2 = yAxis.getPixelForValue(i + 1);
+            const x1 = xAxis.getPixelForValue(dataset.data[i]) + 10;
+            const x2 = xAxis.getPixelForValue(dataset.data[i+1]) + 10;
+            
+            // Desenhar linha
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x1 + 20, y1);
+            ctx.lineTo(x1 + 20, y2);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+            
+            // Desenhar ponta da seta
+            ctx.beginPath();
+            ctx.moveTo(x2 - 5, y2 - 5);
+            ctx.lineTo(x2, y2);
+            ctx.lineTo(x2 - 5, y2 + 5);
+            ctx.stroke();
+          }
+          
+          ctx.restore();
+        }
+      });
+    </script>
+  </body>
+</html>
+

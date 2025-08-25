@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+      
+      body {
+        font-family: 'Inter', sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f8fafc;
+      }
+      
+      .slide-container {
+        width: 1280px;
+        min-height: 720px;
+        background: linear-gradient(135deg, #1976D2 0%, #42A5F5 100%);
+        color: white;
+        position: relative;
+      }
+      
+      .content {
+        padding: 30px 60px;
+        display: flex;
+        flex-direction: column;
+      }
+      
+      .title {
+        font-size: 42px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        color: white;
+      }
+      
+      .subtitle {
+        font-size: 20px;
+        font-weight: 400;
+        margin-bottom: 20px;
+        opacity: 0.9;
+        max-width: 800px;
+      }
+      
+      .differentials-container {
+        display: flex;
+        justify-content: space-between;
+        gap: 30px;
+      }
+      
+      .differentials-list {
+        width: 55%;
+      }
+      
+      .differential-item {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 15px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 15px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      
+      .differential-icon {
+        background-color: #FF6F00;
+        color: white;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+        flex-shrink: 0;
+        font-size: 18px;
+      }
+      
+      .differential-content h3 {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 3px;
+      }
+      
+      .differential-content p {
+        font-size: 14px;
+        opacity: 0.9;
+        line-height: 1.3;
+      }
+      
+      .unique-value {
+        background: rgba(76, 175, 80, 0.1);
+        border-left: 4px solid #4CAF50;
+        padding: 12px;
+        border-radius: 8px;
+        margin-top: 15px;
+      }
+      
+      .unique-value-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #4CAF50;
+        margin-bottom: 5px;
+      }
+      
+      .unique-value-text {
+        font-size: 14px;
+        line-height: 1.3;
+      }
+      
+      .chart-section {
+        width: 40%;
+      }
+      
+      .chart-container {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 12px;
+        padding: 15px;
+        height: 320px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+      
+      .chart-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #263238;
+        margin-bottom: 10px;
+        text-align: center;
+      }
+      
+      .logo {
+        position: absolute;
+        bottom: 15px;
+        right: 30px;
+        font-size: 24px;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.8);
+        display: flex;
+        align-items: center;
+      }
+      
+      .logo i {
+        margin-right: 8px;
+        color: #FF6F00;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <div class="content">
+        <div class="title">Diferenciais Competitivos</div>
+        <div class="subtitle">Nossa solução se destaca no mercado por oferecer vantagens exclusivas que maximizam resultados</div>
+        
+        <div class="differentials-container">
+          <div class="differentials-list">
+            <div class="differential-item">
+              <div class="differential-icon">
+                <i class="fas fa-database"></i>
+              </div>
+              <div class="differential-content">
+                <h3>Dados Exclusivos do TRT 18</h3>
+                <p>Base de dados proprietária com 5.000 processos do TRT 18, permitindo análises específicas para a região.</p>
+              </div>
+            </div>
+            
+            <div class="differential-item">
+              <div class="differential-icon">
+                <i class="fas fa-brain"></i>
+              </div>
+              <div class="differential-content">
+                <h3>Algoritmo de IA Especializado</h3>
+                <p>Modelo de machine learning treinado especificamente para processos trabalhistas, com 85,3% de precisão.</p>
+              </div>
+            </div>
+            
+            <div class="differential-item">
+              <div class="differential-icon">
+                <i class="fas fa-chart-line"></i>
+              </div>
+              <div class="differential-content">
+                <h3>Análise de Provisionamento</h3>
+                <p>Único sistema que calcula automaticamente oportunidades de liberação de valores provisionados.</p>
+              </div>
+            </div>
+            
+            <div class="unique-value">
+              <div class="unique-value-title">Proposta de Valor Única</div>
+              <div class="unique-value-text">
+                Somos a única solução que combina jurimetria específica do TRT 18 com análise financeira de provisionamento, permitindo economia imediata e mensurável.
+              </div>
+            </div>
+          </div>
+          
+          <div class="chart-section">
+            <div class="chart-container">
+              <div class="chart-title">Comparativo com Concorrentes</div>
+              <div style="height: 260px;">
+                <canvas id="radarChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="logo">
+        <i class="fas fa-balance-scale"></i>
+        JURIMETRIA TRT 18
+      </div>
+    </div>
+    
+    <script>
+      // Dados para o gráfico radar comparativo
+      const ctx = document.getElementById('radarChart').getContext('2d');
+      const radarChart = new Chart(ctx, {
+        type: 'radar',
+        data: {
+          labels: [
+            'Precisão Preditiva',
+            'Dados Regionais',
+            'Análise Financeira',
+            'Facilidade de Uso',
+            'Customização',
+            'Suporte Técnico'
+          ],
+          datasets: [
+            {
+              label: 'Jurimetria TRT 18',
+              data: [85, 95, 90, 80, 85, 90],
+              backgroundColor: 'rgba(25, 118, 210, 0.2)',
+              borderColor: '#1976D2',
+              borderWidth: 2,
+              pointBackgroundColor: '#FF6F00',
+              pointBorderColor: '#FF6F00',
+              pointHoverBackgroundColor: '#FF6F00',
+              pointHoverBorderColor: '#FF6F00',
+              pointRadius: 5
+            },
+            {
+              label: 'Concorrente A',
+              data: [70, 60, 65, 75, 70, 80],
+              backgroundColor: 'rgba(158, 158, 158, 0.2)',
+              borderColor: '#9E9E9E',
+              borderWidth: 2,
+              pointBackgroundColor: '#9E9E9E',
+              pointBorderColor: '#9E9E9E',
+              pointRadius: 3
+            },
+            {
+              label: 'Concorrente B',
+              data: [75, 50, 40, 85, 90, 70],
+              backgroundColor: 'rgba(211, 47, 47, 0.2)',
+              borderColor: '#D32F2F',
+              borderWidth: 2,
+              pointBackgroundColor: '#D32F2F',
+              pointBorderColor: '#D32F2F',
+              pointRadius: 3
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            r: {
+              angleLines: {
+                color: 'rgba(38, 50, 56, 0.1)'
+              },
+              grid: {
+                color: 'rgba(38, 50, 56, 0.1)'
+              },
+              pointLabels: {
+                color: '#263238',
+                font: {
+                  size: 11
+                }
+              },
+              ticks: {
+                backdropColor: 'transparent',
+                color: '#263238',
+                font: {
+                  size: 10
+                }
+              },
+              suggestedMin: 0,
+              suggestedMax: 100
+            }
+          },
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                color: '#263238',
+                font: {
+                  size: 11,
+                  weight: '500'
+                },
+                padding: 10
+              }
+            }
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
+

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+      
+      body {
+        font-family: 'Roboto', sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f5f5f5;
+      }
+      
+      .slide-container {
+        width: 1280px;
+        min-height: 720px;
+        background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+        color: white;
+        position: relative;
+      }
+      
+      .content {
+        padding: 40px 60px;
+        display: flex;
+        flex-direction: column;
+      }
+      
+      .title {
+        font-size: 36px;
+        font-weight: 700;
+        margin-bottom: 15px;
+      }
+      
+      .description {
+        font-size: 20px;
+        max-width: 900px;
+        margin-bottom: 25px;
+      }
+      
+      .results-container {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      
+      .chart-section {
+        width: 55%;
+      }
+      
+      .chart-container {
+        background-color: rgba(255, 255, 255, 0.9);
+        border-radius: 8px;
+        padding: 15px;
+      }
+      
+      .metrics-section {
+        width: 40%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      
+      .metrics-row {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 15px;
+      }
+      
+      .metric-card {
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        padding: 15px;
+        flex: 1;
+      }
+      
+      .metric-title {
+        font-size: 16px;
+        font-weight: 500;
+        margin-bottom: 5px;
+        display: flex;
+        align-items: center;
+      }
+      
+      .metric-title i {
+        color: #F57C00;
+        margin-right: 8px;
+      }
+      
+      .metric-value {
+        font-size: 28px;
+        font-weight: 700;
+        color: #26A69A;
+        margin-bottom: 3px;
+      }
+      
+      .metric-description {
+        font-size: 14px;
+        opacity: 0.9;
+      }
+      
+      .testimonial {
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        padding: 15px;
+        position: relative;
+      }
+      
+      .testimonial-text {
+        font-style: italic;
+        margin-bottom: 10px;
+        font-size: 15px;
+      }
+      
+      .testimonial-author {
+        font-weight: 500;
+        font-size: 15px;
+      }
+      
+      .testimonial-company {
+        font-size: 13px;
+        opacity: 0.8;
+      }
+      
+      .quote-icon {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        font-size: 30px;
+        opacity: 0.2;
+        color: #F57C00;
+      }
+      
+      .logo {
+        position: absolute;
+        bottom: 20px;
+        right: 20px;
+        font-size: 24px;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.8);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <div class="content">
+        <div class="title">Resultados Comprovados</div>
+        
+        <div class="description">
+          Nossa solução de jurimetria já demonstra resultados significativos, com alta precisão nas previsões e retorno sobre investimento expressivo.
+        </div>
+        
+        <div class="results-container">
+          <div class="chart-section">
+            <div class="chart-container">
+              <div style="height: 350px;">
+                <canvas id="accuracyChart"></canvas>
+              </div>
+            </div>
+          </div>
+          
+          <div class="metrics-section">
+            <div class="metrics-row">
+              <div class="metric-card">
+                <div class="metric-title">
+                  <i class="fas fa-bullseye"></i>
+                  Precisão do Modelo
+                </div>
+                <div class="metric-value">85,3%</div>
+                <div class="metric-description">
+                  Taxa média de acerto nas previsões
+                </div>
+              </div>
+              
+              <div class="metric-card">
+                <div class="metric-title">
+                  <i class="fas fa-chart-line"></i>
+                  ROI Médio
+                </div>
+                <div class="metric-value">320%</div>
+                <div class="metric-description">
+                  Retorno sobre investimento no primeiro ano
+                </div>
+              </div>
+            </div>
+            
+            <div class="metrics-row">
+              <div class="metric-card">
+                <div class="metric-title">
+                  <i class="fas fa-money-bill-wave"></i>
+                  Economia Média
+                </div>
+                <div class="metric-value">R$ 1,2M</div>
+                <div class="metric-description">
+                  Economia anual para empresas de médio porte
+                </div>
+              </div>
+            </div>
+            
+            <div class="testimonial">
+              <div class="quote-icon">
+                <i class="fas fa-quote-right"></i>
+              </div>
+              <div class="testimonial-text">
+                "A solução de jurimetria nos permitiu otimizar nosso provisionamento em 30%, liberando capital para investimentos estratégicos."
+              </div>
+              <div class="testimonial-author">
+                Maria Silva
+              </div>
+              <div class="testimonial-company">
+                Diretora Jurídica, Empresa ABC
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="logo">
+        JURIMETRIA TRT 18
+      </div>
+    </div>
+    
+    <script>
+      // Dados para o gráfico de precisão por tipo de ação
+      const accuracyCtx = document.getElementById('accuracyChart').getContext('2d');
+      const accuracyChart = new Chart(accuracyCtx, {
+        type: 'bar',
+        data: {
+          labels: ['Horas Extras', 'FGTS', 'Dano Moral', 'Verbas Rescisórias', 'Adicional de Insalubridade'],
+          datasets: [{
+            label: 'Precisão do Modelo (%)',
+            data: [87.5, 91.2, 79.8, 86.2, 82.1],
+            backgroundColor: '#26A69A',
+            borderColor: '#1976D2',
+            borderWidth: 1
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            title: {
+              display: true,
+              text: 'Precisão por Tipo de Ação',
+              color: '#333333',
+              font: {
+                size: 16,
+                weight: 'bold'
+              }
+            },
+            legend: {
+              display: false
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 100,
+              ticks: {
+                color: '#333333',
+                callback: function(value) {
+                  return value + '%';
+                }
+              },
+              grid: {
+                color: 'rgba(0, 0, 0, 0.1)'
+              }
+            },
+            x: {
+              ticks: {
+                color: '#333333'
+              },
+              grid: {
+                display: false
+              }
+            }
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
+

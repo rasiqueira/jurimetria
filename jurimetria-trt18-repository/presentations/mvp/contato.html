@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+      
+      body {
+        font-family: 'Roboto', sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f5f5f5;
+      }
+      
+      .slide-container {
+        width: 1280px;
+        min-height: 720px;
+        background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+        color: white;
+        position: relative;
+      }
+      
+      .content {
+        padding: 60px;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+      }
+      
+      .title {
+        font-size: 36px;
+        font-weight: 700;
+        margin-bottom: 20px;
+      }
+      
+      .description {
+        font-size: 20px;
+        max-width: 900px;
+        margin-bottom: 40px;
+      }
+      
+      .contact-container {
+        display: flex;
+        justify-content: space-between;
+      }
+      
+      .contact-info {
+        width: 55%;
+      }
+      
+      .steps-section {
+        margin-bottom: 30px;
+      }
+      
+      .step-item {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 20px;
+      }
+      
+      .step-number {
+        background-color: #F57C00;
+        color: white;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+        font-weight: 700;
+        font-size: 18px;
+        flex-shrink: 0;
+      }
+      
+      .step-content h3 {
+        font-size: 20px;
+        font-weight: 500;
+        margin-bottom: 5px;
+      }
+      
+      .step-content p {
+        font-size: 16px;
+        opacity: 0.9;
+      }
+      
+      .contact-methods {
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        padding: 25px;
+        margin-top: 30px;
+      }
+      
+      .contact-title {
+        font-size: 22px;
+        font-weight: 500;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+      }
+      
+      .contact-title i {
+        color: #26A69A;
+        margin-right: 10px;
+      }
+      
+      .contact-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+      }
+      
+      .contact-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+      }
+      
+      .contact-icon i {
+        color: #26A69A;
+      }
+      
+      .contact-text {
+        font-size: 18px;
+      }
+      
+      .action-buttons {
+        display: flex;
+        gap: 15px;
+        margin-top: 30px;
+      }
+      
+      .action-button {
+        padding: 12px 25px;
+        border-radius: 4px;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+      }
+      
+      .primary-button {
+        background-color: #26A69A;
+        color: white;
+      }
+      
+      .primary-button:hover {
+        background-color: #2bbbad;
+      }
+      
+      .secondary-button {
+        background-color: transparent;
+        color: white;
+        border: 1px solid white;
+      }
+      
+      .secondary-button:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+      
+      .button-icon {
+        margin-right: 10px;
+      }
+      
+      .image-container {
+        width: 40%;
+        height: 400px;
+        overflow: hidden;
+        border-radius: 8px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      }
+      
+      .logo {
+        position: absolute;
+        bottom: 20px;
+        right: 20px;
+        font-size: 24px;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.8);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <div class="content">
+        <div class="title">Próximos Passos</div>
+        
+        <div class="description">
+          Comece a otimizar a gestão de seus processos trabalhistas e liberar valores provisionados com nossa solução de jurimetria.
+        </div>
+        
+        <div class="contact-container">
+          <div class="contact-info">
+            <div class="steps-section">
+              <div class="step-item">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                  <h3>Demonstração Personalizada</h3>
+                  <p>Agende uma demonstração com nossa equipe para conhecer a plataforma e entender como ela pode atender às necessidades específicas da sua empresa.</p>
+                </div>
+              </div>
+              
+              <div class="step-item">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                  <h3>Análise Inicial</h3>
+                  <p>Realizamos uma análise gratuita de uma amostra de seus processos trabalhistas para demonstrar o potencial de economia e otimização.</p>
+                </div>
+              </div>
+              
+              <div class="step-item">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                  <h3>Implementação e Treinamento</h3>
+                  <p>Configuramos a plataforma para sua empresa e oferecemos treinamento completo para sua equipe começar a utilizar imediatamente.</p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="contact-methods">
+              <div class="contact-title">
+                <i class="fas fa-headset fa-lg"></i>
+                Entre em Contato
+              </div>
+              
+              <div class="contact-item">
+                <div class="contact-icon">
+                  <i class="fas fa-envelope"></i>
+                </div>
+                <div class="contact-text">contato@jurimetriatrt18.com.br</div>
+              </div>
+              
+              <div class="contact-item">
+                <div class="contact-icon">
+                  <i class="fas fa-phone-alt"></i>
+                </div>
+                <div class="contact-text">(62) 3333-4444</div>
+              </div>
+              
+              <div class="contact-item">
+                <div class="contact-icon">
+                  <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="contact-text">Goiânia, GO</div>
+              </div>
+            </div>
+            
+            <div class="action-buttons">
+              <div class="action-button primary-button">
+                <span class="button-icon"><i class="fas fa-calendar-alt"></i></span>
+                Agendar Demonstração
+              </div>
+              
+              <div class="action-button secondary-button">
+                <span class="button-icon"><i class="fas fa-file-alt"></i></span>
+                Solicitar Proposta
+              </div>
+            </div>
+          </div>
+          
+          <div class="image-container">
+            <img src="/home/ubuntu/jurimetria_apresentacao/images/contato.jpg" alt="Parceria e Colaboração" style="width: 100%; height: 100%; object-fit: cover;">
+          </div>
+        </div>
+      </div>
+      
+      <div class="logo">
+        JURIMETRIA TRT 18
+      </div>
+    </div>
+  </body>
+</html>
+

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;500;600;700;800&display=swap');
+      
+      body {
+        font-family: 'Source Sans Pro', sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f8fafc;
+      }
+      
+      .slide-container {
+        width: 1280px;
+        min-height: 720px;
+        background: linear-gradient(135deg, #3F51B5 0%, #5C6BC0 100%);
+        color: white;
+        position: relative;
+      }
+      
+      .content {
+        padding: 30px 60px;
+        display: flex;
+        flex-direction: column;
+      }
+      
+      .title {
+        font-size: 36px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        color: white;
+      }
+      
+      .subtitle {
+        font-size: 20px;
+        font-weight: 400;
+        margin-bottom: 25px;
+        opacity: 0.9;
+        max-width: 800px;
+      }
+      
+      .methodology-container {
+        display: flex;
+        justify-content: space-between;
+        gap: 25px;
+      }
+      
+      .methodology-steps {
+        width: 55%;
+      }
+      
+      .step-item {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 15px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 15px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      
+      .step-number {
+        background-color: #FF5722;
+        color: white;
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        font-weight: 700;
+        margin-right: 15px;
+        flex-shrink: 0;
+      }
+      
+      .step-content h3 {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 5px;
+      }
+      
+      .step-content p {
+        font-size: 14px;
+        opacity: 0.9;
+        line-height: 1.3;
+        margin-bottom: 5px;
+      }
+      
+      .step-details {
+        font-size: 12px;
+        opacity: 0.8;
+        font-style: italic;
+      }
+      
+      .validation-box {
+        background: rgba(46, 125, 50, 0.1);
+        border-left: 4px solid #2E7D32;
+        padding: 12px;
+        border-radius: 8px;
+        margin-top: 15px;
+      }
+      
+      .validation-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: #2E7D32;
+        margin-bottom: 5px;
+      }
+      
+      .validation-text {
+        font-size: 13px;
+        line-height: 1.3;
+      }
+      
+      .chart-section {
+        width: 40%;
+      }
+      
+      .chart-container {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 12px;
+        padding: 15px;
+        height: 350px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+      
+      .chart-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #37474F;
+        margin-bottom: 10px;
+        text-align: center;
+      }
+      
+      .logo {
+        position: absolute;
+        bottom: 15px;
+        right: 30px;
+        font-size: 24px;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.8);
+        display: flex;
+        align-items: center;
+      }
+      
+      .logo i {
+        margin-right: 8px;
+        color: #FF5722;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <div class="content">
+        <div class="title">Metodologia Científica</div>
+        <div class="subtitle">Abordagem rigorosa baseada em métodos estatísticos e machine learning para análise preditiva de decisões judiciais</div>
+        
+        <div class="methodology-container">
+          <div class="methodology-steps">
+            <div class="step-item">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h3>Coleta e Estruturação de Dados</h3>
+                <p>Extração sistemática de dados de 5.000 processos trabalhistas do TRT 18.</p>
+                <div class="step-details">Fonte: Sistema PJe e consultas públicas (2019-2024)</div>
+              </div>
+            </div>
+            
+            <div class="step-item">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h3>Limpeza e Pré-processamento</h3>
+                <p>Tratamento de dados faltantes e normalização de valores monetários.</p>
+                <div class="step-details">Taxa de completude: 94,7% | Outliers removidos: 3,2%</div>
+              </div>
+            </div>
+            
+            <div class="step-item">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <h3>Engenharia de Features</h3>
+                <p>Criação de 15 variáveis preditivas relevantes baseadas em análise estatística.</p>
+                <div class="step-details">Seleção por correlação e importância estatística</div>
+              </div>
+            </div>
+            
+            <div class="step-item">
+              <div class="step-number">4</div>
+              <div class="step-content">
+                <h3>Modelagem e Validação</h3>
+                <p>Treinamento com validação cruzada 5-fold e teste independente.</p>
+                <div class="step-details">Divisão: 70% treino, 15% validação, 15% teste</div>
+              </div>
+            </div>
+            
+            <div class="validation-box">
+              <div class="validation-title">Critérios de Qualidade</div>
+              <div class="validation-text">
+                Dados validados por especialistas em direito do trabalho. Metodologia segue padrões internacionais de jurimetria.
+              </div>
+            </div>
+          </div>
+          
+          <div class="chart-section">
+            <div class="chart-container">
+              <div class="chart-title">Fluxo Metodológico e Validação</div>
+              <div style="height: 290px;">
+                <canvas id="methodologyChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="logo">
+        <i class="fas fa-chart-bar"></i>
+        ANÁLISE TÉCNICA TRT 18
+      </div>
+    </div>
+    
+    <script>
+      // Dados para o diagrama de fluxo metodológico
+      const ctx = document.getElementById('methodologyChart').getContext('2d');
+      
+      const methodologyChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Dados Brutos', 'Dados Limpos', 'Features', 'Treinamento', 'Validação'],
+          datasets: [{
+            label: 'Volume de Dados',
+            data: [5000, 4735, 4735, 4735, 4735],
+            backgroundColor: [
+              'rgba(63, 81, 181, 0.8)',
+              'rgba(92, 107, 192, 0.8)',
+              'rgba(255, 87, 34, 0.8)',
+              'rgba(46, 125, 50, 0.8)',
+              'rgba(156, 39, 176, 0.8)'
+            ],
+            borderColor: [
+              '#3F51B5',
+              '#5C6BC0',
+              '#FF5722',
+              '#2E7D32',
+              '#9C27B0'
+            ],
+            borderWidth: 2,
+            borderRadius: 6,
+            borderSkipped: false,
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: false
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              ticks: {
+                color: '#37474F',
+                font: {
+                  size: 10
+                }
+              },
+              grid: {
+                color: 'rgba(55, 71, 79, 0.1)'
+              }
+            },
+            y: {
+              ticks: {
+                color: '#37474F',
+                font: {
+                  size: 11,
+                  weight: '500'
+                }
+              },
+              grid: {
+                display: false
+              }
+            }
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
+

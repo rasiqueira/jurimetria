@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+      
+      body {
+        font-family: 'Roboto', sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f5f5f5;
+      }
+      
+      .slide-container {
+        width: 1280px;
+        min-height: 720px;
+        background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+        color: white;
+        position: relative;
+      }
+      
+      .content {
+        padding: 60px;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+      }
+      
+      .title {
+        font-size: 36px;
+        font-weight: 700;
+        margin-bottom: 20px;
+      }
+      
+      .description {
+        font-size: 20px;
+        max-width: 900px;
+        margin-bottom: 40px;
+      }
+      
+      .plans-container {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      
+      .plan-card {
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        padding: 30px;
+        width: calc(33.33% - 14px);
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.3s ease;
+      }
+      
+      .plan-card:hover {
+        transform: translateY(-10px);
+        background-color: rgba(255, 255, 255, 0.15);
+      }
+      
+      .plan-name {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      
+      .plan-price {
+        font-size: 36px;
+        font-weight: 700;
+        margin-bottom: 5px;
+        color: #F57C00;
+      }
+      
+      .plan-billing {
+        font-size: 16px;
+        opacity: 0.8;
+        margin-bottom: 20px;
+      }
+      
+      .plan-features {
+        margin-bottom: 30px;
+        flex-grow: 1;
+      }
+      
+      .feature-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 12px;
+        font-size: 16px;
+      }
+      
+      .feature-item i {
+        color: #26A69A;
+        margin-right: 10px;
+        font-size: 14px;
+      }
+      
+      .plan-button {
+        background-color: #26A69A;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        padding: 12px 20px;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        text-align: center;
+        transition: background-color 0.3s ease;
+      }
+      
+      .plan-button:hover {
+        background-color: #2bbbad;
+      }
+      
+      .plan-card.featured {
+        border: 2px solid #F57C00;
+        position: relative;
+      }
+      
+      .featured-tag {
+        position: absolute;
+        top: -12px;
+        right: 20px;
+        background-color: #F57C00;
+        color: white;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: 500;
+      }
+      
+      .logo {
+        position: absolute;
+        bottom: 20px;
+        right: 20px;
+        font-size: 24px;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.8);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <div class="content">
+        <div class="title">Planos e Preços</div>
+        
+        <div class="description">
+          Escolha o plano ideal para sua empresa. Todos incluem acesso à nossa plataforma de jurimetria com IA e suporte técnico especializado.
+        </div>
+        
+        <div class="plans-container">
+          <!-- Plano Básico -->
+          <div class="plan-card">
+            <div class="plan-name">Básico</div>
+            <div class="plan-price">R$ 1.990</div>
+            <div class="plan-billing">por mês</div>
+            
+            <div class="plan-features">
+              <div class="feature-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Até 50 análises individuais/mês</span>
+              </div>
+              <div class="feature-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Dashboard básico de estatísticas</span>
+              </div>
+              <div class="feature-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Análise de tendências do TRT 18</span>
+              </div>
+              <div class="feature-item">
+                <i class="fas fa-check-circle"></i>
+                <span>1 usuário</span>
+              </div>
+              <div class="feature-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Suporte por e-mail</span>
+              </div>
+            </div>
+            
+            <div class="plan-button">
+              Contratar Agora
+            </div>
+          </div>
+          
+          <!-- Plano Profissional -->
+          <div class="plan-card featured">
+            <div class="featured-tag">Mais Popular</div>
+            <div class="plan-name">Profissional</div>
+            <div class="plan-price">R$ 3.990</div>
+            <div class="plan-billing">por mês</div>
+            
+            <div class="plan-features">
+              <div class="feature-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Até 200 análises individuais/mês</span>
+              </div>
+              <div class="feature-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Dashboard completo e personalizado</span>
+              </div>
+              <div class="feature-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Análise em lote (até 50 casos)</span>
+              </div>
+              <div class="feature-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Recomendações de provisionamento</span>
+              </div>
+              <div class="feature-item">
+                <i class="fas fa-check-circle"></i>
+                <span>5 usuários</span>
+              </div>
+              <div class="feature-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Suporte prioritário</span>
+              </div>
+            </div>
+            
+            <div class="plan-button">
+              Contratar Agora
+            </div>
+          </div>
+          
+          <!-- Plano Empresarial -->
+          <div class="plan-card">
+            <div class="plan-name">Empresarial</div>
+            <div class="plan-price">R$ 7.990</div>
+            <div class="plan-billing">por mês</div>
+            
+            <div class="plan-features">
+              <div class="feature-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Análises ilimitadas</span>
+              </div>
+              <div class="feature-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Dashboard avançado com BI</span>
+              </div>
+              <div class="feature-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Análise em lote ilimitada</span>
+              </div>
+              <div class="feature-item">
+                <i class="fas fa-check-circle"></i>
+                <span>API para integração com sistemas</span>
+              </div>
+              <div class="feature-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Usuários ilimitados</span>
+              </div>
+              <div class="feature-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Suporte 24/7 e gerente dedicado</span>
+              </div>
+            </div>
+            
+            <div class="plan-button">
+              Fale com Consultor
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="logo">
+        JURIMETRIA TRT 18
+      </div>
+    </div>
+  </body>
+</html>
+

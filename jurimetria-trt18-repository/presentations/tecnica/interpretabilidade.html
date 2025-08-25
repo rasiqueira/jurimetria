@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;500;600;700;800&display=swap');
+      
+      body {
+        font-family: 'Source Sans Pro', sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f8fafc;
+      }
+      
+      .slide-container {
+        width: 1280px;
+        min-height: 720px;
+        background: linear-gradient(135deg, #3F51B5 0%, #5C6BC0 100%);
+        color: white;
+        position: relative;
+      }
+      
+      .content {
+        padding: 30px 60px;
+        display: flex;
+        flex-direction: column;
+      }
+      
+      .title {
+        font-size: 36px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        color: white;
+      }
+      
+      .subtitle {
+        font-size: 20px;
+        font-weight: 400;
+        margin-bottom: 25px;
+        opacity: 0.9;
+        max-width: 800px;
+      }
+      
+      .interpretability-container {
+        display: flex;
+        justify-content: space-between;
+        gap: 25px;
+      }
+      
+      .explanation-section {
+        width: 55%;
+      }
+      
+      .explanation-box {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 15px;
+        margin-bottom: 15px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      
+      .explanation-title {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 10px;
+        color: #FF5722;
+        display: flex;
+        align-items: center;
+      }
+      
+      .explanation-title i {
+        margin-right: 8px;
+      }
+      
+      .explanation-text {
+        font-size: 15px;
+        line-height: 1.4;
+        margin-bottom: 10px;
+      }
+      
+      .case-example {
+        background: rgba(46, 125, 50, 0.1);
+        border-radius: 8px;
+        padding: 12px;
+        margin-top: 10px;
+      }
+      
+      .case-title {
+        font-size: 15px;
+        font-weight: 600;
+        color: #2E7D32;
+        margin-bottom: 5px;
+      }
+      
+      .case-text {
+        font-size: 14px;
+        line-height: 1.3;
+      }
+      
+      .legal-note {
+        background: rgba(255, 87, 34, 0.1);
+        border-left: 4px solid #FF5722;
+        padding: 12px;
+        border-radius: 8px;
+        margin-top: 15px;
+      }
+      
+      .note-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #FF5722;
+        margin-bottom: 5px;
+      }
+      
+      .note-text {
+        font-size: 14px;
+        line-height: 1.3;
+      }
+      
+      .chart-section {
+        width: 40%;
+      }
+      
+      .chart-container {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 12px;
+        padding: 15px;
+        height: 350px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+      
+      .chart-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #37474F;
+        margin-bottom: 10px;
+        text-align: center;
+      }
+      
+      .logo {
+        position: absolute;
+        bottom: 15px;
+        right: 30px;
+        font-size: 24px;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.8);
+        display: flex;
+        align-items: center;
+      }
+      
+      .logo i {
+        margin-right: 8px;
+        color: #FF5722;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <div class="content">
+        <div class="title">Interpretabilidade do Modelo</div>
+        <div class="subtitle">Explicabilidade das decisões do algoritmo e sua aplicação prática na análise de processos trabalhistas</div>
+        
+        <div class="interpretability-container">
+          <div class="explanation-section">
+            <div class="explanation-box">
+              <div class="explanation-title">
+                <i class="fas fa-lightbulb"></i>
+                Explicabilidade das Decisões
+              </div>
+              <div class="explanation-text">
+                O modelo Random Forest selecionado oferece alta interpretabilidade, permitindo identificar os fatores determinantes em cada previsão. Utilizamos técnicas SHAP (SHapley Additive exPlanations) para quantificar a contribuição de cada variável na decisão final.
+              </div>
+              <div class="explanation-text">
+                Esta abordagem permite não apenas prever o resultado, mas também compreender o raciocínio por trás da previsão, essencial para a aplicação jurídica e para a confiança dos usuários no sistema.
+              </div>
+            </div>
+            
+            <div class="explanation-box">
+              <div class="explanation-title">
+                <i class="fas fa-balance-scale"></i>
+                Aplicação Prática
+              </div>
+              <div class="explanation-text">
+                Para cada processo analisado, o sistema fornece:
+              </div>
+              <ul style="list-style-type: disc; padding-left: 20px; margin-bottom: 10px;">
+                <li style="margin-bottom: 5px; font-size: 14px;">Probabilidade de procedência (total, parcial ou improcedência)</li>
+                <li style="margin-bottom: 5px; font-size: 14px;">Estimativa de valores com intervalo de confiança</li>
+                <li style="margin-bottom: 5px; font-size: 14px;">Ranking dos fatores determinantes para a decisão</li>
+                <li style="margin-bottom: 5px; font-size: 14px;">Comparação com jurisprudência similar</li>
+              </ul>
+              
+              <div class="case-example">
+                <div class="case-title">Exemplo de Caso</div>
+                <div class="case-text">
+                  Em um processo de horas extras, o modelo identificou como fatores determinantes: (1) ausência de controle de ponto (32%), (2) testemunhas favoráveis ao reclamante (28%), (3) histórico de decisões do magistrado (18%), resultando em 87% de probabilidade de procedência parcial.
+                </div>
+              </div>
+            </div>
+            
+            <div class="legal-note">
+              <div class="note-title">Nota Jurídica</div>
+              <div class="note-text">
+                A interpretabilidade do modelo é fundamental para sua aplicação ética e responsável no contexto jurídico. O sistema não substitui a análise jurídica, mas serve como ferramenta de apoio à decisão, sempre sujeita à revisão por profissionais qualificados.
+              </div>
+            </div>
+          </div>
+          
+          <div class="chart-section">
+            <div class="chart-container">
+              <div class="chart-title">Contribuição das Variáveis em um Caso Típico</div>
+              <div style="height: 290px;">
+                <canvas id="shapChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="logo">
+        <i class="fas fa-chart-bar"></i>
+        ANÁLISE TÉCNICA TRT 18
+      </div>
+    </div>
+    
+    <script>
+      // Dados para o gráfico SHAP de contribuição das variáveis
+      const ctx = document.getElementById('shapChart').getContext('2d');
+      
+      const shapChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: [
+            'Ausência de Controle de Ponto',
+            'Testemunhas Favoráveis',
+            'Histórico do Magistrado',
+            'Setor da Empresa',
+            'Tempo de Serviço',
+            'Qualidade da Defesa',
+            'Precedentes Similares'
+          ],
+          datasets: [{
+            label: 'Contribuição para Procedência (%)',
+            data: [32, 28, 18, 9, 6, 4, 3],
+            backgroundColor: [
+              'rgba(46, 125, 50, 0.8)',
+              'rgba(46, 125, 50, 0.8)',
+              'rgba(46, 125, 50, 0.8)',
+              'rgba(255, 87, 34, 0.8)',
+              'rgba(255, 87, 34, 0.8)',
+              'rgba(255, 87, 34, 0.8)',
+              'rgba(255, 87, 34, 0.8)'
+            ],
+            borderColor: [
+              '#2E7D32',
+              '#2E7D32',
+              '#2E7D32',
+              '#FF5722',
+              '#FF5722',
+              '#FF5722',
+              '#FF5722'
+            ],
+            borderWidth: 1,
+            borderRadius: 4
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: false
+            },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  return `Contribuição: ${context.parsed.x}%`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              max: 35,
+              ticks: {
+                color: '#37474F',
+                font: {
+                  size: 10
+                },
+                callback: function(value) {
+                  return value + '%';
+                }
+              },
+              grid: {
+                color: 'rgba(55, 71, 79, 0.1)'
+              }
+            },
+            y: {
+              ticks: {
+                color: '#37474F',
+                font: {
+                  size: 11,
+                  weight: '500'
+                }
+              },
+              grid: {
+                display: false
+              }
+            }
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
+

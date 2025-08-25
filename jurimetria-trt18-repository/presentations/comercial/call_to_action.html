@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+      
+      body {
+        font-family: 'Inter', sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f8fafc;
+      }
+      
+      .slide-container {
+        width: 1280px;
+        min-height: 720px;
+        background: linear-gradient(135deg, #0D47A1 0%, #1976D2 50%, #42A5F5 100%);
+        color: white;
+        position: relative;
+      }
+      
+      .content {
+        padding: 50px 60px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      
+      .title {
+        font-size: 52px;
+        font-weight: 800;
+        margin-bottom: 30px;
+        color: white;
+        background: linear-gradient(45deg, #FFFFFF, #E3F2FD);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      
+      .subtitle {
+        font-size: 24px;
+        font-weight: 400;
+        margin-bottom: 40px;
+        opacity: 0.95;
+        max-width: 800px;
+        line-height: 1.5;
+      }
+      
+      .action-container {
+        display: flex;
+        justify-content: center;
+        gap: 60px;
+        margin-bottom: 50px;
+        width: 100%;
+      }
+      
+      .steps-section {
+        width: 45%;
+        text-align: left;
+      }
+      
+      .steps-title {
+        font-size: 24px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        color: #FF6F00;
+      }
+      
+      .steps-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      
+      .step-item {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 20px;
+      }
+      
+      .step-number {
+        background-color: #FF6F00;
+        color: white;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        font-weight: 700;
+        margin-right: 15px;
+        flex-shrink: 0;
+      }
+      
+      .step-content {
+        flex: 1;
+      }
+      
+      .step-title {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 5px;
+      }
+      
+      .step-description {
+        font-size: 15px;
+        opacity: 0.9;
+        line-height: 1.4;
+      }
+      
+      .contact-section {
+        width: 45%;
+        text-align: left;
+      }
+      
+      .contact-title {
+        font-size: 24px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        color: #4CAF50;
+      }
+      
+      .contact-card {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 25px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      
+      .contact-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+      }
+      
+      .contact-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(76, 175, 80, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+        flex-shrink: 0;
+      }
+      
+      .contact-icon i {
+        font-size: 18px;
+        color: #4CAF50;
+      }
+      
+      .contact-text {
+        font-size: 16px;
+        line-height: 1.4;
+      }
+      
+      .contact-label {
+        font-size: 14px;
+        opacity: 0.8;
+        margin-bottom: 2px;
+      }
+      
+      .contact-value {
+        font-size: 18px;
+        font-weight: 600;
+      }
+      
+      .cta-button {
+        background: #FF6F00;
+        color: white;
+        border: none;
+        border-radius: 30px;
+        padding: 15px 40px;
+        font-size: 20px;
+        font-weight: 700;
+        margin-top: 20px;
+        cursor: pointer;
+        transition: transform 0.3s ease, background 0.3s ease;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      }
+      
+      .cta-button:hover {
+        background: #E65100;
+        transform: translateY(-3px);
+      }
+      
+      .cta-button i {
+        margin-right: 10px;
+      }
+      
+      .logo {
+        position: absolute;
+        bottom: 30px;
+        right: 30px;
+        font-size: 28px;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.8);
+        display: flex;
+        align-items: center;
+      }
+      
+      .logo i {
+        margin-right: 10px;
+        color: #FF6F00;
+      }
+      
+      .urgency-badge {
+        position: absolute;
+        top: 40px;
+        right: 40px;
+        background: rgba(255, 111, 0, 0.2);
+        border: 2px solid #FF6F00;
+        border-radius: 50px;
+        padding: 10px 20px;
+        font-size: 16px;
+        font-weight: 600;
+        color: #FF6F00;
+        display: flex;
+        align-items: center;
+      }
+      
+      .urgency-badge i {
+        margin-right: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <div class="urgency-badge">
+        <i class="fas fa-bolt"></i> Oferta por Tempo Limitado
+      </div>
+      
+      <div class="content">
+        <div class="title">Comece Sua Transformação</div>
+        <div class="subtitle">
+          Junte-se às empresas que já estão economizando milhões com nossa solução de jurimetria. 
+          Não espere mais para otimizar seu departamento jurídico e liberar capital para o que realmente importa.
+        </div>
+        
+        <div class="action-container">
+          <div class="steps-section">
+            <div class="steps-title">Próximos Passos</div>
+            <ul class="steps-list">
+              <li class="step-item">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                  <div class="step-title">Agende uma Demonstração</div>
+                  <div class="step-description">
+                    Veja nossa solução em ação com dados reais do seu setor e descubra o potencial de economia.
+                  </div>
+                </div>
+              </li>
+              
+              <li class="step-item">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                  <div class="step-title">Análise Personalizada</div>
+                  <div class="step-description">
+                    Receba uma análise gratuita de até 10 processos trabalhistas da sua empresa para comprovar a eficácia.
+                  </div>
+                </div>
+              </li>
+              
+              <li class="step-item">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                  <div class="step-title">Implementação Rápida</div>
+                  <div class="step-description">
+                    Tenha a solução implementada e funcionando em apenas 7 dias, sem interrupções no seu fluxo de trabalho.
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+          
+          <div class="contact-section">
+            <div class="contact-title">Fale Conosco</div>
+            <div class="contact-card">
+              <div class="contact-item">
+                <div class="contact-icon">
+                  <i class="fas fa-phone-alt"></i>
+                </div>
+                <div class="contact-text">
+                  <div class="contact-label">Telefone</div>
+                  <div class="contact-value">(62) 3333-4444</div>
+                </div>
+              </div>
+              
+              <div class="contact-item">
+                <div class="contact-icon">
+                  <i class="fas fa-envelope"></i>
+                </div>
+                <div class="contact-text">
+                  <div class="contact-label">E-mail</div>
+                  <div class="contact-value">contato@jurimetriatrt18.com.br</div>
+                </div>
+              </div>
+              
+              <div class="contact-item">
+                <div class="contact-icon">
+                  <i class="fas fa-globe"></i>
+                </div>
+                <div class="contact-text">
+                  <div class="contact-label">Website</div>
+                  <div class="contact-value">www.jurimetriatrt18.com.br</div>
+                </div>
+              </div>
+              
+              <div class="contact-item">
+                <div class="contact-icon">
+                  <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="contact-text">
+                  <div class="contact-label">Localização</div>
+                  <div class="contact-value">Goiânia, GO</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <button class="cta-button">
+          <i class="fas fa-rocket"></i> AGENDE SUA DEMONSTRAÇÃO AGORA
+        </button>
+      </div>
+      
+      <div class="logo">
+        <i class="fas fa-balance-scale"></i>
+        JURIMETRIA TRT 18
+      </div>
+    </div>
+  </body>
+</html>
+

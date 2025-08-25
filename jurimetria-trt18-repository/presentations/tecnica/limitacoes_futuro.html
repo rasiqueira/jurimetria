@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;500;600;700;800&display=swap');
+      
+      body {
+        font-family: 'Source Sans Pro', sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f8fafc;
+      }
+      
+      .slide-container {
+        width: 1280px;
+        min-height: 720px;
+        background: linear-gradient(135deg, #3F51B5 0%, #5C6BC0 100%);
+        color: white;
+        position: relative;
+      }
+      
+      .content {
+        padding: 30px 60px;
+        display: flex;
+        flex-direction: column;
+      }
+      
+      .title {
+        font-size: 36px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        color: white;
+      }
+      
+      .subtitle {
+        font-size: 20px;
+        font-weight: 400;
+        margin-bottom: 25px;
+        opacity: 0.9;
+        max-width: 800px;
+      }
+      
+      .limitations-container {
+        display: flex;
+        justify-content: space-between;
+        gap: 25px;
+      }
+      
+      .limitations-section {
+        width: 55%;
+      }
+      
+      .section-title {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 15px;
+        color: #FF5722;
+        display: flex;
+        align-items: center;
+      }
+      
+      .section-title i {
+        margin-right: 10px;
+      }
+      
+      .limitations-list {
+        margin-bottom: 20px;
+      }
+      
+      .limitation-item {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 12px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 12px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      
+      .limitation-icon {
+        color: #FF5722;
+        margin-right: 10px;
+        font-size: 16px;
+        margin-top: 2px;
+      }
+      
+      .limitation-text {
+        font-size: 14px;
+        line-height: 1.4;
+      }
+      
+      .future-work {
+        margin-top: 20px;
+      }
+      
+      .future-list {
+        margin-top: 10px;
+      }
+      
+      .future-item {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 12px;
+        background: rgba(46, 125, 50, 0.1);
+        border-radius: 12px;
+        padding: 12px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(46, 125, 50, 0.3);
+      }
+      
+      .future-icon {
+        color: #2E7D32;
+        margin-right: 10px;
+        font-size: 16px;
+        margin-top: 2px;
+      }
+      
+      .future-text {
+        font-size: 14px;
+        line-height: 1.4;
+      }
+      
+      .chart-section {
+        width: 40%;
+      }
+      
+      .chart-container {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 12px;
+        padding: 15px;
+        height: 350px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+      
+      .chart-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #37474F;
+        margin-bottom: 10px;
+        text-align: center;
+      }
+      
+      .logo {
+        position: absolute;
+        bottom: 15px;
+        right: 30px;
+        font-size: 24px;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.8);
+        display: flex;
+        align-items: center;
+      }
+      
+      .logo i {
+        margin-right: 8px;
+        color: #FF5722;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <div class="content">
+        <div class="title">Limitações e Trabalhos Futuros</div>
+        <div class="subtitle">Análise crítica das limitações atuais do modelo e direções para aprimoramento contínuo</div>
+        
+        <div class="limitations-container">
+          <div class="limitations-section">
+            <div class="section-title">
+              <i class="fas fa-exclamation-triangle"></i>
+              Limitações Atuais
+            </div>
+            
+            <div class="limitations-list">
+              <div class="limitation-item">
+                <div class="limitation-icon">
+                  <i class="fas fa-database"></i>
+                </div>
+                <div class="limitation-text">
+                  <strong>Escopo Regional:</strong> O modelo atual está limitado ao TRT 18 (Goiás), não contemplando particularidades jurisprudenciais de outros Tribunais Regionais do Trabalho.
+                </div>
+              </div>
+              
+              <div class="limitation-item">
+                <div class="limitation-icon">
+                  <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="limitation-text">
+                  <strong>Janela Temporal:</strong> Dados limitados ao período 2019-2024, não capturando possíveis mudanças jurisprudenciais anteriores ou tendências de longo prazo.
+                </div>
+              </div>
+              
+              <div class="limitation-item">
+                <div class="limitation-icon">
+                  <i class="fas fa-balance-scale"></i>
+                </div>
+                <div class="limitation-text">
+                  <strong>Complexidade Jurídica:</strong> Casos com alta complexidade jurídica ou sem precedentes similares apresentam menor precisão preditiva (queda de até 12% na acurácia).
+                </div>
+              </div>
+              
+              <div class="limitation-item">
+                <div class="limitation-icon">
+                  <i class="fas fa-user-tie"></i>
+                </div>
+                <div class="limitation-text">
+                  <strong>Fator Humano:</strong> Mudanças na composição do tribunal ou alterações legislativas significativas podem afetar a estabilidade das previsões ao longo do tempo.
+                </div>
+              </div>
+            </div>
+            
+            <div class="future-work">
+              <div class="section-title">
+                <i class="fas fa-rocket"></i>
+                Trabalhos Futuros
+              </div>
+              
+              <div class="future-list">
+                <div class="future-item">
+                  <div class="future-icon">
+                    <i class="fas fa-globe"></i>
+                  </div>
+                  <div class="future-text">
+                    <strong>Expansão Nacional:</strong> Incorporar dados de outros TRTs para criar um modelo nacional com especificidades regionais, aumentando a abrangência e aplicabilidade.
+                  </div>
+                </div>
+                
+                <div class="future-item">
+                  <div class="future-icon">
+                    <i class="fas fa-file-alt"></i>
+                  </div>
+                  <div class="future-text">
+                    <strong>Processamento de Linguagem Natural:</strong> Implementar análise semântica de peças processuais para extrair automaticamente argumentos jurídicos relevantes.
+                  </div>
+                </div>
+                
+                <div class="future-item">
+                  <div class="future-icon">
+                    <i class="fas fa-sync-alt"></i>
+                  </div>
+                  <div class="future-text">
+                    <strong>Aprendizado Contínuo:</strong> Desenvolver sistema de atualização automática do modelo com novos julgados, mantendo a relevância e precisão ao longo do tempo.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="chart-section">
+            <div class="chart-container">
+              <div class="chart-title">Impacto das Limitações na Precisão do Modelo</div>
+              <div style="height: 290px;">
+                <canvas id="limitationsChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="logo">
+        <i class="fas fa-chart-bar"></i>
+        ANÁLISE TÉCNICA TRT 18
+      </div>
+    </div>
+    
+    <script>
+      // Dados para o gráfico de impacto das limitações
+      const ctx = document.getElementById('limitationsChart').getContext('2d');
+      
+      const limitationsChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: [
+            'Modelo Base', 
+            'Casos Complexos', 
+            'Sem Precedentes',
+            'Novos Magistrados',
+            'Mudança Legislativa'
+          ],
+          datasets: [{
+            label: 'Precisão do Modelo (%)',
+            data: [85.3, 73.1, 68.5, 76.2, 71.8],
+            backgroundColor: [
+              'rgba(46, 125, 50, 0.8)',
+              'rgba(255, 87, 34, 0.8)',
+              'rgba(255, 87, 34, 0.8)',
+              'rgba(255, 87, 34, 0.8)',
+              'rgba(255, 87, 34, 0.8)'
+            ],
+            borderColor: [
+              '#2E7D32',
+              '#FF5722',
+              '#FF5722',
+              '#FF5722',
+              '#FF5722'
+            ],
+            borderWidth: 1,
+            borderRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: false
+            },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  return `Precisão: ${context.parsed.y}%`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              ticks: {
+                color: '#37474F',
+                font: {
+                  size: 10
+                }
+              },
+              grid: {
+                display: false
+              }
+            },
+            y: {
+              beginAtZero: true,
+              max: 100,
+              ticks: {
+                color: '#37474F',
+                font: {
+                  size: 10
+                },
+                callback: function(value) {
+                  return value + '%';
+                }
+              },
+              grid: {
+                color: 'rgba(55, 71, 79, 0.1)'
+              }
+            }
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
+

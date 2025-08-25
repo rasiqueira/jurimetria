@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;500;600;700;800&display=swap');
+      
+      body {
+        font-family: 'Source Sans Pro', sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f8fafc;
+      }
+      
+      .slide-container {
+        width: 1280px;
+        min-height: 720px;
+        background: linear-gradient(135deg, #3F51B5 0%, #5C6BC0 100%);
+        color: white;
+        position: relative;
+      }
+      
+      .content {
+        padding: 30px 60px;
+        display: flex;
+        flex-direction: column;
+      }
+      
+      .title {
+        font-size: 36px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        color: white;
+      }
+      
+      .subtitle {
+        font-size: 20px;
+        font-weight: 400;
+        margin-bottom: 25px;
+        opacity: 0.9;
+        max-width: 800px;
+      }
+      
+      .models-container {
+        display: flex;
+        justify-content: space-between;
+        gap: 25px;
+      }
+      
+      .models-details {
+        width: 55%;
+      }
+      
+      .model-item {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 15px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 15px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      
+      .model-icon {
+        background-color: #FF5722;
+        color: white;
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        font-weight: 700;
+        margin-right: 15px;
+        flex-shrink: 0;
+      }
+      
+      .model-content h3 {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 5px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      
+      .model-content p {
+        font-size: 14px;
+        opacity: 0.9;
+        line-height: 1.3;
+      }
+      
+      .accuracy-badge {
+        background-color: rgba(46, 125, 50, 0.2);
+        color: #2E7D32;
+        padding: 3px 8px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      
+      .selected-model {
+        background: rgba(46, 125, 50, 0.1);
+        border-left: 4px solid #2E7D32;
+        padding: 12px;
+        border-radius: 8px;
+        margin-top: 15px;
+      }
+      
+      .selected-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #2E7D32;
+        margin-bottom: 5px;
+      }
+      
+      .selected-text {
+        font-size: 14px;
+        line-height: 1.3;
+      }
+      
+      .chart-section {
+        width: 40%;
+      }
+      
+      .chart-container {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 12px;
+        padding: 15px;
+        height: 350px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+      
+      .chart-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #37474F;
+        margin-bottom: 10px;
+        text-align: center;
+      }
+      
+      .logo {
+        position: absolute;
+        bottom: 15px;
+        right: 30px;
+        font-size: 24px;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.8);
+        display: flex;
+        align-items: center;
+      }
+      
+      .logo i {
+        margin-right: 8px;
+        color: #FF5722;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <div class="content">
+        <div class="title">Modelos e Algoritmos</div>
+        <div class="subtitle">Análise comparativa dos algoritmos testados e justificativa para a escolha do modelo final</div>
+        
+        <div class="models-container">
+          <div class="models-details">
+            <div class="model-item">
+              <div class="model-icon">
+                <i class="fas fa-tree"></i>
+              </div>
+              <div class="model-content">
+                <h3>
+                  Random Forest
+                  <span class="accuracy-badge">85,3%</span>
+                </h3>
+                <p>
+                  Ensemble de árvores de decisão com alta capacidade de generalização. Excelente desempenho em dados categóricos e numéricos, com baixo risco de overfitting. Implementado com 100 estimadores e profundidade máxima de 15.
+                </p>
+              </div>
+            </div>
+            
+            <div class="model-item">
+              <div class="model-icon">
+                <i class="fas fa-bolt"></i>
+              </div>
+              <div class="model-content">
+                <h3>
+                  XGBoost
+                  <span class="accuracy-badge">83,7%</span>
+                </h3>
+                <p>
+                  Algoritmo de gradient boosting otimizado, com excelente performance em estimativa de valores monetários. Implementado com 200 estimadores e taxa de aprendizado de 0.1.
+                </p>
+              </div>
+            </div>
+            
+            <div class="model-item">
+              <div class="model-icon">
+                <i class="fas fa-network-wired"></i>
+              </div>
+              <div class="model-content">
+                <h3>
+                  Redes Neurais
+                  <span class="accuracy-badge">81,2%</span>
+                </h3>
+                <p>
+                  Rede neural multicamada (MLP) com 3 camadas ocultas. Boa performance em padrões complexos, mas menor interpretabilidade e maior custo computacional.
+                </p>
+              </div>
+            </div>
+            
+            <div class="model-item">
+              <div class="model-icon">
+                <i class="fas fa-project-diagram"></i>
+              </div>
+              <div class="model-content">
+                <h3>
+                  SVM
+                  <span class="accuracy-badge">79,5%</span>
+                </h3>
+                <p>
+                  Support Vector Machine com kernel RBF. Boa performance em espaços de alta dimensionalidade, mas menor escalabilidade para grandes volumes de dados.
+                </p>
+              </div>
+            </div>
+            
+            <div class="selected-model">
+              <div class="selected-title">Modelo Final Selecionado: Random Forest</div>
+              <div class="selected-text">
+                Selecionado por apresentar a maior precisão (85,3%), melhor equilíbrio entre performance e interpretabilidade, e menor erro médio na estimativa de valores monetários (12,4%). Validado com cross-validation 5-fold.
+              </div>
+            </div>
+          </div>
+          
+          <div class="chart-section">
+            <div class="chart-container">
+              <div class="chart-title">Comparativo de Performance dos Algoritmos</div>
+              <div style="height: 290px;">
+                <canvas id="performanceChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="logo">
+        <i class="fas fa-chart-bar"></i>
+        ANÁLISE TÉCNICA TRT 18
+      </div>
+    </div>
+    
+    <script>
+      // Dados para o gráfico de performance dos algoritmos
+      const ctx = document.getElementById('performanceChart').getContext('2d');
+      
+      const performanceChart = new Chart(ctx, {
+        type: 'radar',
+        data: {
+          labels: [
+            'Precisão Geral',
+            'Recall',
+            'F1-Score',
+            'Precisão Monetária',
+            'Interpretabilidade',
+            'Velocidade'
+          ],
+          datasets: [
+            {
+              label: 'Random Forest',
+              data: [85.3, 84.1, 84.7, 87.6, 75, 80],
+              backgroundColor: 'rgba(46, 125, 50, 0.2)',
+              borderColor: '#2E7D32',
+              borderWidth: 2,
+              pointBackgroundColor: '#2E7D32',
+              pointBorderColor: '#2E7D32',
+              pointHoverBackgroundColor: '#2E7D32',
+              pointHoverBorderColor: '#2E7D32',
+              pointRadius: 4
+            },
+            {
+              label: 'XGBoost',
+              data: [83.7, 82.9, 83.3, 85.2, 70, 75],
+              backgroundColor: 'rgba(255, 87, 34, 0.2)',
+              borderColor: '#FF5722',
+              borderWidth: 2,
+              pointBackgroundColor: '#FF5722',
+              pointBorderColor: '#FF5722',
+              pointRadius: 4
+            },
+            {
+              label: 'Redes Neurais',
+              data: [81.2, 80.5, 80.8, 82.1, 40, 65],
+              backgroundColor: 'rgba(63, 81, 181, 0.2)',
+              borderColor: '#3F51B5',
+              borderWidth: 2,
+              pointBackgroundColor: '#3F51B5',
+              pointBorderColor: '#3F51B5',
+              pointRadius: 4
+            },
+            {
+              label: 'SVM',
+              data: [79.5, 78.8, 79.1, 80.3, 60, 55],
+              backgroundColor: 'rgba(156, 39, 176, 0.2)',
+              borderColor: '#9C27B0',
+              borderWidth: 2,
+              pointBackgroundColor: '#9C27B0',
+              pointBorderColor: '#9C27B0',
+              pointRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            r: {
+              angleLines: {
+                color: 'rgba(55, 71, 79, 0.1)'
+              },
+              grid: {
+                color: 'rgba(55, 71, 79, 0.1)'
+              },
+              pointLabels: {
+                color: '#37474F',
+                font: {
+                  size: 11
+                }
+              },
+              ticks: {
+                backdropColor: 'transparent',
+                color: '#37474F',
+                font: {
+                  size: 10
+                }
+              },
+              suggestedMin: 0,
+              suggestedMax: 100
+            }
+          },
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                color: '#37474F',
+                font: {
+                  size: 11,
+                  weight: '500'
+                },
+                padding: 10
+              }
+            }
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
+

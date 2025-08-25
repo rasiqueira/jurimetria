@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+      
+      body {
+        font-family: 'Roboto', sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f5f5f5;
+      }
+      
+      .slide-container {
+        width: 1280px;
+        min-height: 720px;
+        background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+        color: white;
+        position: relative;
+      }
+      
+      .content {
+        padding: 60px;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+      }
+      
+      .title {
+        font-size: 36px;
+        font-weight: 700;
+        margin-bottom: 20px;
+      }
+      
+      .description {
+        font-size: 20px;
+        max-width: 900px;
+        margin-bottom: 40px;
+      }
+      
+      .use-cases-container {
+        display: flex;
+        justify-content: space-between;
+      }
+      
+      .use-cases {
+        width: 55%;
+      }
+      
+      .use-case {
+        margin-bottom: 25px;
+      }
+      
+      .use-case-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+      
+      .use-case-icon {
+        background-color: #F57C00;
+        color: white;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+        flex-shrink: 0;
+      }
+      
+      .use-case-title {
+        font-size: 22px;
+        font-weight: 500;
+      }
+      
+      .use-case-description {
+        font-size: 16px;
+        padding-left: 55px;
+        opacity: 0.9;
+      }
+      
+      .image-container {
+        width: 40%;
+        height: 400px;
+        overflow: hidden;
+        border-radius: 8px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      }
+      
+      .logo {
+        position: absolute;
+        bottom: 20px;
+        right: 20px;
+        font-size: 24px;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.8);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <div class="content">
+        <div class="title">Casos de Uso</div>
+        
+        <div class="description">
+          Exemplos práticos de como nossa solução de jurimetria pode ser aplicada para otimizar a gestão de processos trabalhistas em diferentes cenários.
+        </div>
+        
+        <div class="use-cases-container">
+          <div class="use-cases">
+            <div class="use-case">
+              <div class="use-case-header">
+                <div class="use-case-icon">
+                  <i class="fas fa-building fa-lg"></i>
+                </div>
+                <div class="use-case-title">Grandes Empresas</div>
+              </div>
+              <div class="use-case-description">
+                Análise em lote de centenas de processos trabalhistas, identificando padrões e oportunidades de liberação de valores provisionados, resultando em economia significativa e melhor alocação de recursos financeiros.
+              </div>
+            </div>
+            
+            <div class="use-case">
+              <div class="use-case-header">
+                <div class="use-case-icon">
+                  <i class="fas fa-balance-scale fa-lg"></i>
+                </div>
+                <div class="use-case-title">Escritórios de Advocacia</div>
+              </div>
+              <div class="use-case-description">
+                Previsão de resultados para orientar estratégias de defesa e negociação, aumentando a taxa de sucesso e melhorando a satisfação dos clientes com estimativas mais precisas de valores e prazos.
+              </div>
+            </div>
+            
+            <div class="use-case">
+              <div class="use-case-header">
+                <div class="use-case-icon">
+                  <i class="fas fa-chart-line fa-lg"></i>
+                </div>
+                <div class="use-case-title">Departamentos Jurídicos</div>
+              </div>
+              <div class="use-case-description">
+                Dashboard analítico para monitoramento contínuo de tendências decisórias no TRT 18, permitindo ajustes proativos em políticas internas e redução de novos litígios trabalhistas.
+              </div>
+            </div>
+            
+            <div class="use-case">
+              <div class="use-case-header">
+                <div class="use-case-icon">
+                  <i class="fas fa-calculator fa-lg"></i>
+                </div>
+                <div class="use-case-title">Setores Financeiros</div>
+              </div>
+              <div class="use-case-description">
+                Estimativas precisas para provisionamento contábil, melhorando a previsibilidade financeira e permitindo relatórios mais confiáveis para investidores e órgãos reguladores.
+              </div>
+            </div>
+          </div>
+          
+          <div class="image-container">
+            <img src="/home/ubuntu/jurimetria_apresentacao/images/dashboard.jpg" alt="Profissionais utilizando a plataforma" style="width: 100%; height: 100%; object-fit: cover;">
+          </div>
+        </div>
+      </div>
+      
+      <div class="logo">
+        JURIMETRIA TRT 18
+      </div>
+    </div>
+  </body>
+</html>
+

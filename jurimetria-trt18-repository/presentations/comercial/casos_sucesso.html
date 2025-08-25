@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+      
+      body {
+        font-family: 'Inter', sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f8fafc;
+      }
+      
+      .slide-container {
+        width: 1280px;
+        min-height: 720px;
+        background: linear-gradient(135deg, #1976D2 0%, #42A5F5 100%);
+        color: white;
+        position: relative;
+      }
+      
+      .content {
+        padding: 30px 60px;
+        display: flex;
+        flex-direction: column;
+      }
+      
+      .title {
+        font-size: 42px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        color: white;
+      }
+      
+      .subtitle {
+        font-size: 20px;
+        font-weight: 400;
+        margin-bottom: 20px;
+        opacity: 0.9;
+        max-width: 800px;
+      }
+      
+      .cases-container {
+        display: flex;
+        justify-content: space-between;
+        gap: 25px;
+      }
+      
+      .cases-list {
+        width: 55%;
+        display: grid;
+        grid-template-rows: repeat(2, 1fr);
+        gap: 15px;
+      }
+      
+      .case-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+      }
+      
+      .case-item {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 15px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      
+      .case-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+      
+      .case-title {
+        font-size: 16px;
+        font-weight: 600;
+      }
+      
+      .results-badge {
+        background-color: rgba(76, 175, 80, 0.2);
+        color: #4CAF50;
+        padding: 3px 8px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      
+      .case-sector {
+        font-size: 12px;
+        opacity: 0.8;
+        margin-bottom: 8px;
+      }
+      
+      .case-result {
+        font-size: 13px;
+        color: #4CAF50;
+        font-weight: 600;
+      }
+      
+      .chart-section {
+        width: 40%;
+      }
+      
+      .chart-container {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 12px;
+        padding: 15px;
+        height: 320px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+      
+      .chart-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #263238;
+        margin-bottom: 10px;
+        text-align: center;
+      }
+      
+      .logo {
+        position: absolute;
+        bottom: 15px;
+        right: 30px;
+        font-size: 24px;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.8);
+        display: flex;
+        align-items: center;
+      }
+      
+      .logo i {
+        margin-right: 8px;
+        color: #FF6F00;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <div class="content">
+        <div class="title">Casos de Sucesso</div>
+        <div class="subtitle">Empresas que já transformaram sua gestão de processos trabalhistas com nossa solução de jurimetria</div>
+        
+        <div class="cases-container">
+          <div class="cases-list">
+            <div class="case-row">
+              <div class="case-item">
+                <div class="case-header">
+                  <div class="case-title">Indústria Goiana S.A.</div>
+                  <span class="results-badge">-38% custos</span>
+                </div>
+                <div class="case-sector">Setor: Manufatura | 2.500 funcionários</div>
+                <div class="case-result">
+                  Redução de 38% nos custos de provisionamento e aumento de 25% na precisão das previsões.
+                </div>
+              </div>
+              
+              <div class="case-item">
+                <div class="case-header">
+                  <div class="case-title">Rede Varejo Centro-Oeste</div>
+                  <span class="results-badge">R$ 1,2 Mi</span>
+                </div>
+                <div class="case-sector">Setor: Varejo | 1.800 funcionários</div>
+                <div class="case-result">
+                  Economia de R$ 1,2 milhão em 8 meses e redução de 22% em novas ações.
+                </div>
+              </div>
+            </div>
+            
+            <div class="case-row">
+              <div class="case-item">
+                <div class="case-header">
+                  <div class="case-title">Construtora Horizonte</div>
+                  <span class="results-badge">+42% precisão</span>
+                </div>
+                <div class="case-sector">Setor: Construção Civil | 950 funcionários</div>
+                <div class="case-result">
+                  Aumento de 42% na previsibilidade e liberação de R$ 850 mil em capital.
+                </div>
+              </div>
+              
+              <div class="case-item">
+                <div class="case-header">
+                  <div class="case-title">Grupo Hospitalar GO</div>
+                  <span class="results-badge">ROI 280%</span>
+                </div>
+                <div class="case-sector">Setor: Saúde | 1.200 funcionários</div>
+                <div class="case-result">
+                  ROI de 280% no primeiro ano e redução de 35% no tempo de análise.
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="chart-section">
+            <div class="chart-container">
+              <div class="chart-title">Resultados Médios por Setor</div>
+              <div style="height: 260px;">
+                <canvas id="resultsChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="logo">
+        <i class="fas fa-balance-scale"></i>
+        JURIMETRIA TRT 18
+      </div>
+    </div>
+    
+    <script>
+      // Dados para o gráfico de resultados por setor
+      const ctx = document.getElementById('resultsChart').getContext('2d');
+      const resultsChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Manufatura', 'Varejo', 'Construção', 'Saúde', 'Serviços'],
+          datasets: [
+            {
+              label: 'Redução de Custos (%)',
+              data: [38, 32, 29, 35, 27],
+              backgroundColor: '#4CAF50',
+              borderColor: '#2E7D32',
+              borderWidth: 1
+            },
+            {
+              label: 'Aumento de Previsibilidade (%)',
+              data: [25, 30, 42, 28, 33],
+              backgroundColor: '#1976D2',
+              borderColor: '#0D47A1',
+              borderWidth: 1
+            },
+            {
+              label: 'ROI Primeiro Ano (%)',
+              data: [310, 290, 270, 280, 250],
+              backgroundColor: '#FF6F00',
+              borderColor: '#E65100',
+              borderWidth: 1
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                color: '#263238',
+                font: {
+                  size: 11,
+                  weight: '500'
+                },
+                padding: 10
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: {
+                color: '#263238',
+                font: {
+                  size: 10
+                },
+                callback: function(value) {
+                  return value + '%';
+                }
+              },
+              grid: {
+                color: 'rgba(38, 50, 56, 0.1)'
+              }
+            },
+            x: {
+              ticks: {
+                color: '#263238',
+                font: {
+                  size: 10
+                }
+              },
+              grid: {
+                display: false
+              }
+            }
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
+

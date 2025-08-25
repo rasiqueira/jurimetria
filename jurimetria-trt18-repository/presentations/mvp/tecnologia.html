@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+      
+      body {
+        font-family: 'Roboto', sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f5f5f5;
+      }
+      
+      .slide-container {
+        width: 1280px;
+        min-height: 720px;
+        background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+        color: white;
+        position: relative;
+      }
+      
+      .content {
+        padding: 60px;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+      }
+      
+      .title {
+        font-size: 36px;
+        font-weight: 700;
+        margin-bottom: 20px;
+      }
+      
+      .description {
+        font-size: 20px;
+        max-width: 900px;
+        margin-bottom: 40px;
+      }
+      
+      .tech-container {
+        display: flex;
+        justify-content: space-between;
+      }
+      
+      .tech-details {
+        width: 55%;
+      }
+      
+      .tech-section {
+        margin-bottom: 30px;
+      }
+      
+      .tech-section h3 {
+        font-size: 22px;
+        font-weight: 500;
+        margin-bottom: 15px;
+        color: #F57C00;
+      }
+      
+      .tech-section p {
+        font-size: 18px;
+        margin-bottom: 15px;
+        line-height: 1.5;
+      }
+      
+      .tech-flow {
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        padding: 20px;
+        margin-top: 30px;
+      }
+      
+      .flow-step {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+      }
+      
+      .step-number {
+        background-color: #26A69A;
+        color: white;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+        font-weight: 700;
+      }
+      
+      .image-container {
+        width: 40%;
+        height: 400px;
+        overflow: hidden;
+        border-radius: 8px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      }
+      
+      .logo {
+        position: absolute;
+        bottom: 20px;
+        right: 20px;
+        font-size: 24px;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.8);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <div class="content">
+        <div class="title">Tecnologia Aplicada</div>
+        
+        <div class="description">
+          Nossa solução combina técnicas avançadas de inteligência artificial e ciência de dados para criar um modelo preditivo preciso e confiável.
+        </div>
+        
+        <div class="tech-container">
+          <div class="tech-details">
+            <div class="tech-section">
+              <h3>Algoritmos de Machine Learning</h3>
+              <p>Utilizamos modelos de aprendizado supervisionado como Random Forest, XGBoost e redes neurais para identificar padrões em decisões judiciais e prever resultados com alta precisão.</p>
+            </div>
+            
+            <div class="tech-section">
+              <h3>Processamento de Linguagem Natural (NLP)</h3>
+              <p>Técnicas avançadas de NLP para extrair informações relevantes de documentos jurídicos e identificar fatores determinantes nas decisões.</p>
+            </div>
+            
+            <div class="tech-flow">
+              <h3>Fluxo de Processamento</h3>
+              
+              <div class="flow-step">
+                <div class="step-number">1</div>
+                <div>Coleta e estruturação de dados históricos do TRT 18</div>
+              </div>
+              
+              <div class="flow-step">
+                <div class="step-number">2</div>
+                <div>Pré-processamento e engenharia de features</div>
+              </div>
+              
+              <div class="flow-step">
+                <div class="step-number">3</div>
+                <div>Treinamento e validação do modelo preditivo</div>
+              </div>
+              
+              <div class="flow-step">
+                <div class="step-number">4</div>
+                <div>Análise estatística e calibração de probabilidades</div>
+              </div>
+              
+              <div class="flow-step">
+                <div class="step-number">5</div>
+                <div>Geração de previsões e recomendações</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="image-container">
+            <img src="/home/ubuntu/jurimetria_apresentacao/images/tecnologia.jpg" alt="Tecnologia de IA" style="width: 100%; height: 100%; object-fit: cover;">
+          </div>
+        </div>
+      </div>
+      
+      <div class="logo">
+        JURIMETRIA TRT 18
+      </div>
+    </div>
+  </body>
+</html>
+

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;500;600;700;800&display=swap');
+      
+      body {
+        font-family: 'Source Sans Pro', sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f8fafc;
+      }
+      
+      .slide-container {
+        width: 1280px;
+        min-height: 720px;
+        background: linear-gradient(135deg, #3F51B5 0%, #5C6BC0 100%);
+        color: white;
+        position: relative;
+      }
+      
+      .content {
+        padding: 30px 60px;
+        display: flex;
+        flex-direction: column;
+      }
+      
+      .title {
+        font-size: 36px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        color: white;
+      }
+      
+      .subtitle {
+        font-size: 20px;
+        font-weight: 400;
+        margin-bottom: 25px;
+        opacity: 0.9;
+        max-width: 800px;
+      }
+      
+      .analysis-container {
+        display: flex;
+        justify-content: space-between;
+        gap: 25px;
+      }
+      
+      .findings-section {
+        width: 45%;
+      }
+      
+      .finding-item {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 15px;
+        margin-bottom: 15px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      
+      .finding-title {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+      }
+      
+      .finding-title i {
+        color: #FF5722;
+        margin-right: 8px;
+      }
+      
+      .finding-text {
+        font-size: 14px;
+        line-height: 1.4;
+        opacity: 0.9;
+      }
+      
+      .stat-highlight {
+        font-weight: 600;
+        color: #FF5722;
+      }
+      
+      .insight-box {
+        background: rgba(46, 125, 50, 0.1);
+        border-left: 4px solid #2E7D32;
+        padding: 12px;
+        border-radius: 8px;
+        margin-top: 15px;
+      }
+      
+      .insight-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: #2E7D32;
+        margin-bottom: 5px;
+      }
+      
+      .insight-text {
+        font-size: 13px;
+        line-height: 1.3;
+      }
+      
+      .charts-section {
+        width: 50%;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      .chart-container {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 12px;
+        padding: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+      
+      .chart-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: #37474F;
+        margin-bottom: 5px;
+        text-align: center;
+      }
+      
+      .logo {
+        position: absolute;
+        bottom: 15px;
+        right: 30px;
+        font-size: 24px;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.8);
+        display: flex;
+        align-items: center;
+      }
+      
+      .logo i {
+        margin-right: 8px;
+        color: #FF5722;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <div class="content">
+        <div class="title">Análise Exploratória</div>
+        <div class="subtitle">Identificação de padrões estatísticos e correlações nos dados de processos trabalhistas do TRT 18</div>
+        
+        <div class="analysis-container">
+          <div class="findings-section">
+            <div class="finding-item">
+              <div class="finding-title">
+                <i class="fas fa-chart-pie"></i>
+                Distribuição de Resultados
+              </div>
+              <div class="finding-text">
+                A análise de 5.000 processos revela que <span class="stat-highlight">77,7%</span> das ações são julgadas procedentes ou parcialmente procedentes. Variações significativas foram observadas entre diferentes tipos de ação, com maior taxa de procedência em casos de FGTS (<span class="stat-highlight">91,2%</span>) e menor em dano moral (<span class="stat-highlight">79,8%</span>).
+              </div>
+            </div>
+            
+            <div class="finding-item">
+              <div class="finding-title">
+                <i class="fas fa-balance-scale"></i>
+                Fatores de Influência
+              </div>
+              <div class="finding-text">
+                Identificamos correlações estatisticamente significativas entre o resultado do processo e: porte da empresa (r=<span class="stat-highlight">0.42</span>), setor econômico (r=<span class="stat-highlight">0.38</span>), histórico de reclamações (r=<span class="stat-highlight">0.56</span>) e qualidade da documentação apresentada (r=<span class="stat-highlight">0.61</span>).
+              </div>
+            </div>
+            
+            <div class="finding-item">
+              <div class="finding-title">
+                <i class="fas fa-money-bill-wave"></i>
+                Valores e Tempo de Tramitação
+              </div>
+              <div class="finding-text">
+                O valor médio concedido em processos procedentes é de <span class="stat-highlight">R$ 28.662,65</span>, com desvio padrão de R$ 12.450,30. O tempo médio de tramitação é de <span class="stat-highlight">203 dias</span>, com variação significativa entre varas (CV=<span class="stat-highlight">0.37</span>).
+              </div>
+            </div>
+            
+            <div class="insight-box">
+              <div class="insight-title">Insight Estatístico</div>
+              <div class="insight-text">
+                A análise de componentes principais (PCA) revelou que 5 fatores explicam 83,2% da variância nos resultados, sendo o histórico de reclamações trabalhistas e a qualidade da documentação os fatores mais determinantes para o desfecho processual.
+              </div>
+            </div>
+          </div>
+          
+          <div class="charts-section">
+            <div class="chart-container">
+              <div class="chart-title">Distribuição de Resultados por Tipo de Ação</div>
+              <div style="height: 180px;">
+                <canvas id="resultsByTypeChart"></canvas>
+              </div>
+            </div>
+            
+            <div class="chart-container">
+              <div class="chart-title">Correlação entre Fatores e Resultado Processual</div>
+              <div style="height: 180px;">
+                <canvas id="correlationChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="logo">
+        <i class="fas fa-chart-bar"></i>
+        ANÁLISE TÉCNICA TRT 18
+      </div>
+    </div>
+    
+    <script>
+      // Gráfico de distribuição de resultados por tipo de ação
+      const resultsByTypeCtx = document.getElementById('resultsByTypeChart').getContext('2d');
+      const resultsByTypeChart = new Chart(resultsByTypeCtx, {
+        type: 'bar',
+        data: {
+          labels: ['FGTS', 'Horas Extras', 'Verbas Rescisórias', 'Insalubridade', 'Dano Moral'],
+          datasets: [
+            {
+              label: 'Procedente',
+              data: [91.2, 87.5, 86.2, 82.1, 79.8],
+              backgroundColor: '#2E7D32',
+              borderColor: '#1B5E20',
+              borderWidth: 1
+            },
+            {
+              label: 'Improcedente',
+              data: [8.8, 12.5, 13.8, 17.9, 20.2],
+              backgroundColor: '#FF5722',
+              borderColor: '#E64A19',
+              borderWidth: 1
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'top',
+              labels: {
+                color: '#37474F',
+                font: {
+                  size: 11
+                },
+                padding: 5
+              }
+            }
+          },
+          scales: {
+            x: {
+              ticks: {
+                color: '#37474F',
+                font: {
+                  size: 10
+                }
+              },
+              grid: {
+                display: false
+              }
+            },
+            y: {
+              beginAtZero: true,
+              max: 100,
+              ticks: {
+                color: '#37474F',
+                font: {
+                  size: 10
+                },
+                callback: function(value) {
+                  return value + '%';
+                }
+              },
+              grid: {
+                color: 'rgba(55, 71, 79, 0.1)'
+              }
+            }
+          }
+        }
+      });
+      
+      // Gráfico de correlação entre fatores e resultado processual
+      const correlationCtx = document.getElementById('correlationChart').getContext('2d');
+      const correlationChart = new Chart(correlationCtx, {
+        type: 'horizontalBar',
+        type: 'bar',
+        data: {
+          labels: ['Qualidade da Documentação', 'Histórico de Reclamações', 'Porte da Empresa', 'Setor Econômico', 'Tempo de Serviço'],
+          datasets: [{
+            label: 'Coeficiente de Correlação',
+            data: [0.61, 0.56, 0.42, 0.38, 0.29],
+            backgroundColor: [
+              'rgba(46, 125, 50, 0.7)',
+              'rgba(46, 125, 50, 0.7)',
+              'rgba(255, 87, 34, 0.7)',
+              'rgba(255, 87, 34, 0.7)',
+              'rgba(255, 87, 34, 0.7)'
+            ],
+            borderColor: [
+              '#2E7D32',
+              '#2E7D32',
+              '#FF5722',
+              '#FF5722',
+              '#FF5722'
+            ],
+            borderWidth: 1
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: false
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              max: 1,
+              ticks: {
+                color: '#37474F',
+                font: {
+                  size: 10
+                }
+              },
+              grid: {
+                color: 'rgba(55, 71, 79, 0.1)'
+              }
+            },
+            y: {
+              ticks: {
+                color: '#37474F',
+                font: {
+                  size: 10
+                }
+              },
+              grid: {
+                display: false
+              }
+            }
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
+
